@@ -26,3 +26,4 @@ def register(request):
         'register.html',
         {'form': form}
     )
+
