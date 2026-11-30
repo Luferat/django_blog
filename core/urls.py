@@ -16,5 +16,8 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(next_page='home'), name='logout'),
 ]
 
+# URL da imagem do usuário, servida pelo Django, em desenvolvimento.
+# Em produção, a imagem é servida pelo provedor.
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.MEDIA_URL,
+                          document_root=settings.MEDIA_ROOT)

@@ -30,7 +30,7 @@ def edit_profile(request):
     # Recebe os dados do usuário logado
     user = request.user
 
-    # Recebe os dados do model do formulário
+    # Recebe os dados do model para preencher o formulário
     form = ProfileForm(
         request.POST or None,
         request.FILES or None,
@@ -46,7 +46,7 @@ def edit_profile(request):
             messages.success(request, 'Perfil atualizado com sucesso!')
             return redirect('profile')
 
-    # Mostra o formulário ainda não enviado e preenchido
+    # Mostra o formulário ainda não enviado, já preenchido
     return render(
         request,
         'edit_profile.html',
