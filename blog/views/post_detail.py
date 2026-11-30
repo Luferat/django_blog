@@ -1,5 +1,7 @@
 # blog/views/post_detail.py
 
+# blog\views\post_detail.py
+
 from django.shortcuts import render, get_object_or_404
 from ..models import Post
 

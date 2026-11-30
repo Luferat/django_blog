@@ -7,6 +7,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+    # Painel administrativo
     path('admin/', admin.site.urls),
 
     # Adiciona as URLS de 'blog' ao projeto
