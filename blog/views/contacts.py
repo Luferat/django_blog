@@ -9,6 +9,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 def contacts(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
@@ -30,11 +31,14 @@ def contacts(request):
             except Exception:
 
                 # A mensagem já está salva no banco; só o e-mail falhou, então, gera log
-                logger.exception('Falha ao enviar e-mail de contato (id=%s)', contact.pk)
+                logger.exception(
+                    'Falha ao enviar e-mail de contato (id=%s)', contact.pk)
 
-            messages.success(request, 'Mensagem enviada com sucesso! Obrigado pelo contato.')
+            messages.success(
+                request, 'Mensagem enviada com sucesso! Obrigado pelo contato.')
 
-            return redirect('contacts')  # padrão PRG: evita reenvio ao atualizar a página
+            # padrão PRG: evita reenvio ao atualizar a página
+            return redirect('contacts')
 
     else:
 
@@ -46,4 +50,11 @@ def contacts(request):
             }
         form = ContactForm(initial=initial)
 
-    return render(request, 'contacts.html', {'form': form})
+    return render(
+        request,
+        'contacts.html',
+        {
+            'form': form,
+            'page_title': 'Faça Contato'
+        }
+    )
