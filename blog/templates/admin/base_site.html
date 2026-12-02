@@ -1,0 +1,12 @@
+{#
+    blog\templates\admin\base_site.html
+    Adiciona o "favicon" no template do Django Admin.
+#}
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="icon" href="{% static 'img/favicon.png' %}">
+{% endblock %}
