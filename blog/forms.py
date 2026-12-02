@@ -3,7 +3,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.core.validators import FileExtensionValidator
-from .models import User, Contact
+from .models import User, Contact, Comment
 
 
 class ProfileForm(forms.ModelForm):
@@ -11,10 +11,8 @@ class ProfileForm(forms.ModelForm):
     image = forms.ImageField(
         label='Foto de perfil',
         required=False,
-        validators=[FileExtensionValidator(
-            allowed_extensions=['jpg', 'jpeg', 'png', 'webp'])],
-        widget=forms.ClearableFileInput(
-            attrs={'class': 'form-control', 'accept': '.jpg,.jpeg,.png,.webp'})
+        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png', 'webp'])],
+        widget=forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': '.jpg,.jpeg,.png,.webp'})
     )
 
     def clean_image(self):
@@ -39,10 +37,8 @@ class RegisterForm(UserCreationForm):
     image = forms.ImageField(
         label='Foto de perfil',
         required=False,
-        validators=[FileExtensionValidator(
-            allowed_extensions=['jpg', 'jpeg', 'png', 'webp'])],
-        widget=forms.ClearableFileInput(
-            attrs={'class': 'form-control', 'accept': '.jpg,.jpeg,.png,.webp'})
+        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png', 'webp'])],
+        widget=forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': '.jpg,.jpeg,.png,.webp'})
     )
 
     email = forms.EmailField(
@@ -59,8 +55,7 @@ class RegisterForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ['name', 'username', 'email',
-                  'birth_date', 'image', 'metadata',]
+        fields = ['name', 'username', 'email', 'birth_date', 'image', 'metadata',]
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control'}),
             'username': forms.TextInput(attrs={'class': 'form-control'}),
@@ -75,8 +70,7 @@ class RegisterForm(UserCreationForm):
         self.fields['password1'].widget.attrs.update({'class': 'form-control'})
         self.fields['password2'].label = 'Confirme a senha'
         self.fields['password2'].widget.attrs.update({'class': 'form-control'})
-        self.order_fields(['name', 'username', 'email', 'birth_date',
-                          'image', 'metadata', 'password1', 'password2',])
+        self.order_fields(['name', 'username', 'email', 'birth_date', 'image', 'metadata', 'password1', 'password2',])
 
 
 class ContactForm(forms.ModelForm):
@@ -89,3 +83,17 @@ class ContactForm(forms.ModelForm):
             'subject': forms.TextInput(attrs={'class': 'form-control', 'minlength': 3}),
             'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'minlength': 4}),
         }
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['text']
+        widgets = {
+            'text': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Escreva seu comentário...',
+            }),
+        }
+        labels = {'text': 'Seu comentário'}
