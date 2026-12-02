@@ -23,8 +23,7 @@ class UserAdmin(BaseUserAdmin):
     form = CustomUserChangeForm
     add_form = CustomUserCreationForm
 
-    list_display = ('username', 'name', 'email',
-                    'is_staff', 'is_active', 'is_deleted',)
+    list_display = ('username', 'name', 'email', 'is_staff', 'is_active', 'is_deleted',)
     list_filter = ('is_staff', 'is_active', 'is_deleted',)
     search_fields = ('username', 'name', 'email')
     ordering = ('username',)
@@ -62,8 +61,7 @@ class PostAdmin(admin.ModelAdmin):
 
 @admin.register(Contact)
 class ContactAdmin(admin.ModelAdmin):
-    list_display = ('subject', 'name', 'email',
-                    'status', 'created_at', 'is_deleted')
+    list_display = ('subject', 'name', 'email', 'status', 'created_at', 'is_deleted')
     list_filter = ('status', 'is_deleted', 'created_at')
     search_fields = ('name', 'email', 'subject', 'message')
     readonly_fields = ('created_at',)
