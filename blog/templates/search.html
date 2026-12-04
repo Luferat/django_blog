@@ -15,8 +15,8 @@
     <div class="container-search">
 
         {% for post in posts %}
-        <article class="mb-4 d-flex gap-1 gap-sm-2 gap-md-1 flex-column flex-sm-row flex-md-column flex-lg-row">
-            <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="img-fluid img-thumbnail search-img-thumbnail">
+        <article class="mb-4 d-flex gap-2 gap-sm-3 gap-md-2 flex-column flex-sm-row flex-md-column flex-lg-row">
+            <a href="{% url 'post_detail' id=post.id %}" class=""><img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="img-fluid img-thumbnail search-img-thumbnail"></a>
             <div>
                 <h2 class="h5 mb-1"><a href="{% url 'post_detail' id=post.id %}">{{ post.title }}</a></h2>
                 <p class="mb-0">{{ post.summary }}</p>
