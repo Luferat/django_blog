@@ -50,6 +50,7 @@ python manage.py makemigrations || exit 1
 python manage.py migrate || exit 1
 python manage.py populate || exit 1
 python manage.py setup_groups || exit 1
+python manage.py collectstatic || exit 1
 
 echo
 echo "Feito! Testa!"
