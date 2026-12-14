@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Hack para ajustes visuais no formulário de perfil
+// Sobrescreve o posicionamento padrão dos elementos no template Django
 document.addEventListener("DOMContentLoaded", function () {
     const fileInput = document.getElementById("id_image");
     if (!fileInput) return;
@@ -64,6 +65,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
+// Controla os popover
+// Refrências: https://www.w3schools.com/bootstrap5/bootstrap_popover.php
 var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
 var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
   return new bootstrap.Popover(popoverTriggerEl)

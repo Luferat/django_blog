@@ -21,30 +21,30 @@ body>footer { margin-top: .7rem; }
 .profile-edit-image img { max-width: 200px; max-height: 200px; object-fit: cover; }
 .search-img-aside { height: 40px; }
 @media screen and (min-width: 576px) {
-    /* sm */
+    /* sm - small */
     .auto-width { width: 90%; }
     .search-img-thumbnail { height: 60px; } 
 }
 @media screen and (min-width: 768px) {
-    /* md */
+    /* md - middle */
     .main-aside { min-width: 250px; max-width: 250px; }
     .login-out { border: none; }
     .profile-auto-width { width: 100%; }
     .search-img-thumbnail { height: auto; }
 }
 @media screen and (min-width: 992px) {
-    /* lg */
+    /* lg - large */
     .profile-auto-width { width: 75%; }
     .container-form { width: 75%; }
     .search-img-thumbnail { height: 60px; }    
 }
 @media screen and (min-width: 1200px) {
-    /* xg */
+    /* xg - extra large */
     .profile-auto-width { width: 50%; }
     .container-form { width: 65%; }
     .container-search { width: 75%; }
 }
 @media screen and (min-width: 1400px) {
-    /* xxg */
+    /* xxg - extra extra large */
     .container-form { width: 50%; }
 }
