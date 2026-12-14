@@ -10,5 +10,9 @@ def site_globals(request):
         'ownername': settings.OWNERNAME,
         'show_aside': True,
         'site_name': site.name,
-        'site_domain': site.domain
+        'site_domain': site.domain,
+        "is_admin": request.user.groups.filter(name="Administradores").exists(),
+        "is_author": request.user.groups.filter(name="Autores").exists(),
+        "is_modetator": request.user.groups.filter(name="Moderadores").exists(),
+        "is_superuser": request.user.is_superuser,
     }
