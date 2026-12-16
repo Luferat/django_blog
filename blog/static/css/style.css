@@ -1,4 +1,4 @@
-body { background-color: rgb(23, 91, 94); }
+body { background-color: rgb(23, 91, 94); background-attachment: fixed; background-color: grey; background-position: center; background-repeat:  no-repeat; background-size: cover; }
 a { color: steelblue; text-decoration: none; }
 a:hover { color: orangered; }
 body>header { background-color: orange; margin-top: 4.5rem; }

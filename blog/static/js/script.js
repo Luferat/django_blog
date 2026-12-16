@@ -69,5 +69,30 @@ document.addEventListener("DOMContentLoaded", function () {
 // Refrências: https://www.w3schools.com/bootstrap5/bootstrap_popover.php
 var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
 var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-  return new bootstrap.Popover(popoverTriggerEl)
+    return new bootstrap.Popover(popoverTriggerEl)
 })
+
+// Toggle tema claro / escuro
+document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeToggleIcon');
+    const text = document.getElementById('themeToggleText');
+
+    function updateToggle() {
+        const isDark = root.getAttribute('data-bs-theme') === 'dark';
+        icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        text.textContent = isDark ? 'Tema claro' : 'Tema escuro';
+    }
+
+    toggle.addEventListener('click', () => {
+        const newTheme = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-bs-theme', newTheme);
+        try {
+            localStorage.setItem('theme', newTheme);
+        } catch (e) { /* ignora se não puder salvar */ }
+        updateToggle();
+    });
+
+    updateToggle();
+});

@@ -1,20 +1,34 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Aplica o tema salvo antes da renderização, evitando o "flash"
+        (function () {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-bs-theme', saved);
+                }
+            } catch (e) { /* localStorage indisponível: segue com o padrão */ }
+        })();
+    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+    <style>
+        body { background-image: url("{% static 'img/bg01.png' %}"); }
+    </style>
     {% if page_title %}
     <title>{{ site_name }} - {{ page_title }}</title>
     {% else %}
     <title>{{ site_name }}</title>
     {% endif %}
-</head> 
+</head>
 
 <body data-show-login="{% if request.GET.next %}true{% else %}false{% endif %}"
     class="px-2 min-vh-100 d-flex flex-column">
@@ -37,6 +51,15 @@
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="{% url 'privacy' %}">Políticas de privacidade</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item" id="themeToggle">
+                                    <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+                                    <span id="themeToggleText">Tema claro</span>
+                                </button>
+                            </li>
                         </ul>
                     </li>
                     {% if user.is_staff %}
@@ -94,7 +117,7 @@
     </header>
 
     <main class="container d-flex flex-column flex-md-row p-0 flex-grow-1 gap-3">
-        <div class="main-article-section bg-light p-3 flex-fill flex-grow-1">
+        <div class="main-article-section bg-body p-3 flex-fill flex-grow-1">
             {% if messages %}
             {% for message in messages %}
             <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show"
